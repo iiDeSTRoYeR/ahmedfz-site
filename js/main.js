@@ -26,6 +26,14 @@
 
   const setYear = () => $$(".year").forEach(el => (el.textContent = new Date().getFullYear()));
 
+  /* years of experience, counted from June 2019 — no yearly edits needed */
+  const EXP_YEARS = Math.max(1, Math.floor((Date.now() - new Date(2019, 5, 1)) / (365.25 * 24 * 3600 * 1000)));
+  const setExpYears = () => {
+    $$(".exp-years").forEach(el => (el.textContent = EXP_YEARS));
+    const stat = $(".stat-exp");
+    if (stat) stat.dataset.count = EXP_YEARS;
+  };
+
   let ri = 0, ci = 0, deleting = false; // typewriter state (reset on language switch)
 
   const applyLang = next => {
@@ -41,6 +49,7 @@
     });
     document.title = ar ? window.AR_META.title : EN_TITLE;
     setYear();
+    setExpYears();
     roles = ar ? window.AR_ROLES : EN_ROLES;
     ri = 0; ci = 0; deleting = false;
     const twEl = $("#typewriter");
