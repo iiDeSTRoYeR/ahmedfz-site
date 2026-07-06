@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Fayez — Engineering Team Lead &amp; Senior Full-Stack Engineer</title>
+  <meta name="description" content="Ahmed Fayez Ahmed Mohamed — Engineering Team Lead & Senior Full-Stack Software Engineer in Jeddah, Saudi Arabia. 7+ years building cloud-native web applications, workflow automation, and government-scale platforms." />
+  <meta name="author" content="Ahmed Fayez Ahmed Mohamed" />
+  <link rel="canonical" href="https://ahmedfz.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmed Fayez — Engineering Team Lead & Senior Full-Stack Engineer" />
+  <meta property="og:description" content="7+ years delivering cloud-native web applications, workflow automation, and enterprise & government technology solutions." />
+  <meta property="og:url" content="https://ahmedfz.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Fayez Ahmed Mohamed",
+    "jobTitle": "Engineering Team Lead | Senior Full-Stack Software Engineer",
+    "email": "mailto:A@AhmedFz.com",
+    "url": "https://ahmedfz.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Jeddah", "addressCountry": "SA" },
+    "sameAs": [
+      "https://www.linkedin.com/in/ahmedfz/",
+      "https://www.youtube.com/arabgamingnetwork"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "King Abdulaziz University" },
+      { "@type": "CollegeOrUniversity", "name": "Taif University" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ═══ Animus boot screen ═══ -->
+  <div id="animus" aria-hidden="true">
+    <div class="animus-inner">
+      <svg class="animus-mark" viewBox="0 0 100 100" width="72" height="72" aria-hidden="true">
+        <path d="M50 8 L78 62 L64 62 L50 36 L36 62 L22 62 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 70 Q50 86 70 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="animus-text">ENTERING THE ANIMUS</div>
+      <div class="animus-sub">LOADING MEMORY &mdash; AHMED FAYEZ</div>
+      <div class="animus-bar"><span id="animus-fill"></span></div>
+      <div class="animus-pct" id="animus-pct">0%</div>
+    </div>
+  </div>
+
+  <!-- ═══ Sync (scroll) progress ═══ -->
+  <div id="syncbar" aria-hidden="true"><span id="syncfill"></span></div>
+  <div id="synclabel" aria-hidden="true">SYNC 0%</div>
+
+  <!-- ═══ Nav ═══ -->
+  <header id="nav">
+    <a class="brand" href="#top" id="brand" title="Ahmed Fayez">
+      <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
+        <path d="M50 8 L78 62 L64 62 L50 36 L36 62 L22 62 Z" fill="currentColor"/>
+        <path d="M30 70 Q50 86 70 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span>AHMED&nbsp;FZ</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Missions</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="eagle-btn" class="icon-btn" title="Eagle Vision (press V)" aria-label="Toggle Eagle Vision" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <button id="music-btn" class="icon-btn" title="Ezio's Family — toggle soundtrack (or type 'ezio')" aria-label="Toggle soundtrack" aria-pressed="false">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button id="menu-btn" class="icon-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <audio id="ost" loop preload="none" src="assets/audio/ezios-family.mp3"></audio>
+
+  <!-- ═══ Particles ═══ -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main id="top">
+
+    <!-- ═══ Hero ═══ -->
+    <section id="hero">
+      <svg id="eagle-fly" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M60 30 Q45 12 8 8 Q35 22 48 32 Q30 30 18 38 Q40 38 52 40 L60 48 L68 40 Q80 38 102 38 Q90 30 72 32 Q85 22 112 8 Q75 12 60 30 Z" fill="currentColor"/>
+      </svg>
+      <p class="kicker reveal">SEQUENCE 00 &mdash; JEDDAH, SAUDI ARABIA</p>
+      <h1 class="reveal">
+        <span class="line">Ahmed</span>
+        <span class="line accent">Fayez</span>
+      </h1>
+      <p class="hero-role reveal"><span id="typewriter"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-blurb reveal">
+        I lead engineering squads and build cloud-native platforms for enterprise and government —
+        7+ years across the full stack, from NestJS &amp; Angular to Google Cloud.
+      </p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary" href="#experience">Explore the Memories</a>
+        <a class="btn btn-ghost" href="assets/Ahmed_Fayez_CV.pdf" download>Download CV</a>
+      </div>
+      <div class="hero-social reveal">
+        <a href="https://www.linkedin.com/in/ahmedfz/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/arabgamingnetwork" target="_blank" rel="noopener" aria-label="YouTube — Arab Gaming Network">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+        </a>
+        <a href="mailto:A@AhmedFz.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        </a>
+      </div>
+      <div class="scroll-hint reveal" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ═══ About ═══ -->
+    <section id="about" class="section">
+      <p class="kicker reveal">SEQUENCE 01</p>
+      <h2 class="reveal">Who I Am</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm an <strong>Engineering Team Lead</strong> and <strong>Senior Full-Stack Software Engineer</strong>
+            based in Jeddah. I've spent the last 7+ years shipping cloud-native web applications, workflow
+            automation, and technology for enterprise and government — hands-on across backend, frontend,
+            cloud deployment, technical leadership, and business analysis.
+          </p>
+          <p>
+            Today I lead cross-functional squads at <strong>Penny Software</strong>, where I'm the engineer in
+            command for the <strong>Royal Commission of Makkah City &amp; Holy Sites</strong> project. Before that,
+            I led the IT &amp; GIS team at <strong>Jeddah Municipality</strong>'s Investment Agency.
+          </p>
+          <p>
+            Off the clock I run <a href="https://www.youtube.com/arabgamingnetwork" target="_blank" rel="noopener">Arab Gaming Network</a>
+            on YouTube — because the same curiosity that drives good engineering drives good games.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><span class="stat-num" data-count="7" data-suffix="+">0</span><span class="stat-label">Years of Experience</span></div>
+          <div class="stat"><span class="stat-num" data-count="4.97" data-decimals="2" data-suffix="/5">0</span><span class="stat-label">MSc GPA — First Honors</span></div>
+          <div class="stat"><span class="stat-num" data-count="17" data-suffix="">0</span><span class="stat-label">Largest Team Led</span></div>
+          <div class="stat"><span class="stat-num" data-count="5" data-suffix="+">0</span><span class="stat-label">Gov &amp; Enterprise Platforms</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Experience ═══ -->
+    <section id="experience" class="section">
+      <p class="kicker reveal">SEQUENCE 02</p>
+      <h2 class="reveal">Memory Timeline</h2>
+      <div class="timeline">
+
+        <article class="memory reveal">
+          <div class="memory-dot" aria-hidden="true"></div>
+          <div class="memory-card">
+            <header>
+              <span class="memory-seq">MEMORY 05 &mdash; SYNCHRONIZED 100%</span>
+              <h3>Engineering Team Lead</h3>
+              <p class="memory-org">Penny Software &middot; May 2024 – Present</p>
+            </header>
+            <ul>
+              <li>Lead cross-functional engineering squads — sprint goals, code reviews, mentoring engineers and trainees across the stack.</li>
+              <li>Engineer in command for the <strong>RCMC</strong> project (Royal Commission of Makkah City &amp; Holy Sites): client interaction, business analysis, and delivery for a governmental client.</li>
+              <li>Architect cloud-native deployments on <strong>Google Cloud Platform</strong> — Cloud Run, VMs, and GKE.</li>
+              <li>Founded <strong>PennyLab</strong>, an internal Appsmith portal for complex MongoDB jobs without backend changes.</li>
+              <li>Led the <strong>Local Content Integration (LCGPA)</strong> project with live customer Tahakom.</li>
+            </ul>
+            <div class="tags"><span>NestJS</span><span>Angular</span><span>GCP</span><span>MongoDB</span><span>Leadership</span></div>
+          </div>
+        </article>
+
+        <article class="memory reveal">
+          <div class="memory-dot" aria-hidden="true"></div>
+          <div class="memory-card">
+            <header>
+              <span class="memory-seq">MEMORY 04 &mdash; SYNCHRONIZED 100%</span>
+              <h3>Consultant IT &amp; GIS Team Lead</h3>
+              <p class="memory-org">Jeddah Municipality &middot; Oct 2022 – May 2024</p>
+            </header>
+            <ul>
+              <li>Led senior developers, analysts, and GIS specialists delivering web applications for the Investment Agency.</li>
+              <li>Owned requirements, workflow analysis, API mapping, database design, GIS integration, and data migration.</li>
+              <li>Contributed to the <strong>Investment Portal</strong> (investor.jeddah.gov.sa) — .NET Core Web API, C#, EF, Angular.</li>
+              <li>Built interactive dashboards with Power BI; coordinated integrations with the Ministry of Commerce and NIC.</li>
+            </ul>
+            <div class="tags"><span>Angular</span><span>.NET Core</span><span>GIS</span><span>Power BI</span><span>Agile</span></div>
+          </div>
+        </article>
+
+        <article class="memory reveal">
+          <div class="memory-dot" aria-hidden="true"></div>
+          <div class="memory-card">
+            <header>
+              <span class="memory-seq">MEMORY 03 &mdash; SYNCHRONIZED 100%</span>
+              <h3>Full-Stack Web Developer</h3>
+              <p class="memory-org">Mohsen ALYasi Law Firm &middot; Nov 2020 – Oct 2022</p>
+            </header>
+            <ul>
+              <li>Delivered <strong>dqlaw.sa</strong> — a unified web application for managing mid-sized law firms across departments.</li>
+              <li>Built with Django, JavaScript, PostgreSQL, Nginx &amp; Gunicorn on Linux; CI through Azure DevOps.</li>
+              <li>Introduced e-signature workflows and automated test suites with Selenium.</li>
+            </ul>
+            <div class="tags"><span>Django</span><span>PostgreSQL</span><span>Selenium</span><span>Azure DevOps</span></div>
+          </div>
+        </article>
+
+        <article class="memory reveal">
+          <div class="memory-dot" aria-hidden="true"></div>
+          <div class="memory-card">
+            <header>
+              <span class="memory-seq">MEMORY 02 &mdash; SYNCHRONIZED 100%</span>
+              <h3>Vice Chief of Operations</h3>
+              <p class="memory-org">Sorouh Medical Investment &middot; Sep 2020 – Oct 2022</p>
+            </header>
+            <ul>
+              <li>Coordinated operations with project managers, supported Etimad.sa governmental tenders, and introduced workflow automation.</li>
+            </ul>
+            <div class="tags"><span>Operations</span><span>Automation</span></div>
+          </div>
+        </article>
+
+        <article class="memory reveal">
+          <div class="memory-dot" aria-hidden="true"></div>
+          <div class="memory-card">
+            <header>
+              <span class="memory-seq">MEMORY 01 &mdash; SYNCHRONIZED 100%</span>
+              <h3>Project Manager</h3>
+              <p class="memory-org">Taif University &middot; Jul 2019 – Oct 2022</p>
+            </header>
+            <ul>
+              <li>Led a 17-person team on the Labs &amp; Equipment Maintenance project.</li>
+              <li>Built a Work Order Request workflow app with Google Apps Script; designed the CMMS data model with UML.</li>
+              <li>Created wireframes and UX flows and shipped an MVP for user feedback.</li>
+            </ul>
+            <div class="tags"><span>Project Management</span><span>Apps Script</span><span>UML</span><span>UX</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══ Skills ═══ -->
+    <section id="skills" class="section">
+      <p class="kicker reveal">SEQUENCE 03</p>
+      <h2 class="reveal">Skill Synchronization</h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Backend</h3>
+          <div class="skill" data-level="95"><span class="skill-name">NestJS / Node.js</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="88"><span class="skill-name">Python / Django</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="82"><span class="skill-name">C# / .NET Core</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="90"><span class="skill-name">REST APIs</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Frontend</h3>
+          <div class="skill" data-level="93"><span class="skill-name">Angular</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="92"><span class="skill-name">TypeScript / JavaScript</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="85"><span class="skill-name">HTML / CSS</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Cloud &amp; Data</h3>
+          <div class="skill" data-level="90"><span class="skill-name">Google Cloud (Run / GKE)</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="88"><span class="skill-name">MongoDB / PostgreSQL</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="80"><span class="skill-name">CI/CD &amp; DevOps</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="78"><span class="skill-name">Power BI / GIS</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Leadership</h3>
+          <div class="skill" data-level="94"><span class="skill-name">Engineering Leadership</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="92"><span class="skill-name">Stakeholder Management</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="90"><span class="skill-name">Business Analysis</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+          <div class="skill" data-level="90"><span class="skill-name">Agile / Scrum</span><div class="skill-bar"><i></i></div><span class="skill-pct">0%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Projects ═══ -->
+    <section id="projects" class="section">
+      <p class="kicker reveal">SEQUENCE 04</p>
+      <h2 class="reveal">Completed Missions</h2>
+      <div class="cards">
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">GOVERNMENT</span>
+          <h3>RCMC Platform</h3>
+          <p>Engineer in command for the Royal Commission of Makkah City &amp; Holy Sites — leading analysis, client engagement, and delivery of project-specific features.</p>
+          <div class="tags"><span>NestJS</span><span>Angular</span><span>GCP</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">INTERNAL TOOLING</span>
+          <h3>PennyLab</h3>
+          <p>Founded an Appsmith-based portal letting developers run complex MongoDB jobs and analyses safely — reducing direct production-cluster access.</p>
+          <div class="tags"><span>Appsmith</span><span>MongoDB</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">INTEGRATION</span>
+          <h3>Local Content — LCGPA</h3>
+          <p>Led the integration calculating Local Content scores for products procured through Penny, in collaboration with live customer Tahakom.</p>
+          <div class="tags"><span>Integration</span><span>Compliance</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">GOVERNMENT</span>
+          <h3>Jeddah Investment Portal</h3>
+          <p>investor.jeddah.gov.sa — the Investment Agency's portal, built with .NET Core Web API, C#, Entity Framework, and Angular.</p>
+          <div class="tags"><span>.NET Core</span><span>Angular</span><span>GIS</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">LEGAL TECH</span>
+          <h3>dqlaw.sa</h3>
+          <p>A unified web application automating operations for a mid-sized law firm — from case management to e-signature workflows.</p>
+          <div class="tags"><span>Django</span><span>PostgreSQL</span></div>
+        </article>
+        <article class="card reveal" tabindex="0">
+          <span class="card-tag">RESEARCH</span>
+          <h3>Deep-Learning OCR</h3>
+          <p>MSc thesis: deep learning-based OCR for digitization of official documents. Graduated first honors, 4.97/5.00.</p>
+          <div class="tags"><span>Deep Learning</span><span>NLP</span><span>Python</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ Education ═══ -->
+    <section id="education" class="section">
+      <p class="kicker reveal">SEQUENCE 05</p>
+      <h2 class="reveal">Codex &amp; Training</h2>
+      <div class="edu-grid">
+        <div class="edu reveal">
+          <h3>MSc, Computer Engineering</h3>
+          <p class="edu-org">King Abdulaziz University &middot; 2021 – 2023</p>
+          <p>First Degree of Honor &amp; Excellence — 4.97/5.00. Thesis: Deep Learning-Based OCR for Digitization of Official Documents.</p>
+        </div>
+        <div class="edu reveal">
+          <h3>BSc, Electrical Engineering</h3>
+          <p class="edu-org">Taif University &middot; 2014 – 2019</p>
+          <p>First Degree of Honor &amp; Excellence — 3.95/4.00. Senior project: smart solar PV panel cleaning robot.</p>
+        </div>
+        <div class="edu reveal certs">
+          <h3>Selected Certifications</h3>
+          <ul>
+            <li>Saudi Council of Engineers — Accredited Engineer (2019 – Present)</li>
+            <li>CISCO Networking Academy — Introduction to Cybersecurity</li>
+            <li>KAU HPC Center — Natural Language Processing</li>
+            <li>University of Michigan — Python, Databases &amp; Django Specializations</li>
+            <li>University of British Columbia — Software Engineering Introduction</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ YouTube ═══ -->
+    <section id="youtube" class="section">
+      <p class="kicker reveal">SIDE QUEST</p>
+      <h2 class="reveal">Arab Gaming Network</h2>
+      <div class="yt-card reveal">
+        <div class="yt-text">
+          <p>
+            When I'm not shipping software, I'm creating gaming content in Arabic on YouTube.
+            Games taught me systems thinking before engineering school did — and Assassin's Creed
+            taught me that every great build needs a great story.
+          </p>
+          <a class="btn btn-primary" href="https://www.youtube.com/arabgamingnetwork" target="_blank" rel="noopener">Visit the Channel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Contact ═══ -->
+    <section id="contact" class="section">
+      <p class="kicker reveal">FINAL SEQUENCE</p>
+      <h2 class="reveal">Send the Raven</h2>
+      <p class="contact-blurb reveal">Whether it's an engineering challenge, a collaboration, or a co-op mission — my inbox is open.</p>
+      <div class="contact-actions reveal">
+        <a class="btn btn-primary" href="mailto:A@AhmedFz.com">A@AhmedFz.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahmedfz/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+966530052104">+966 53 005 2104</a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="creed" id="creed" title="La verità è scritta nel codice.">
+        <span class="creed-en">Nothing is true, everything is permitted.</span>
+        <span class="creed-it" aria-hidden="true">Niente è reale, tutto è lecito.</span>
+      </p>
+      <p class="foot-note">&copy; <span id="year"></span> Ahmed Fayez &middot; Crafted with patience, precision, and a hidden blade.</p>
+    </footer>
+  </main>
+
+  <!-- ═══ Leap of Faith overlay (Konami) ═══ -->
+  <div id="leap" aria-hidden="true">
+    <div class="leap-sky"></div>
+    <svg class="leap-eagle" viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M60 30 Q45 12 8 8 Q35 22 48 32 Q30 30 18 38 Q40 38 52 40 L60 48 L68 40 Q80 38 102 38 Q90 30 72 32 Q85 22 112 8 Q75 12 60 30 Z" fill="currentColor"/>
+    </svg>
+    <div class="leap-quote">
+      <p>&ldquo;Requiescat in pace.&rdquo;</p>
+      <p class="leap-sub">You found the Leap of Faith. The Brotherhood approves.</p>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
