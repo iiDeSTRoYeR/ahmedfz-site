@@ -20,7 +20,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -519,13 +519,20 @@ body.eagle-vision::after {
 
 /* ═══ Responsive ═══ */
 @media (max-width: 860px) {
+  /* dropdown panel under the header — position:fixed would be trapped by
+     the header's backdrop-filter containing block */
   #nav nav {
-    position: fixed; inset: 0; z-index: -1;
-    flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
-    background: rgba(10, 10, 15, 0.97); backdrop-filter: blur(10px);
-    opacity: 0; visibility: hidden; transition: opacity 0.35s;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 48;
+    flex-direction: column; align-items: center; gap: 1.7rem;
+    padding: 2.2rem 0 2.6rem;
+    background: #0c0c13;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0; visibility: hidden; transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
   }
-  #nav.menu-open nav { opacity: 1; visibility: visible; z-index: 49; }
+  #nav.menu-open nav { opacity: 1; visibility: visible; transform: none; }
+  #nav.menu-open { background: #0c0c13; border-bottom-color: var(--line); }
   #nav nav a { font-size: 1rem; }
   #menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   #nav.menu-open #menu-btn span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
@@ -533,7 +540,11 @@ body.eagle-vision::after {
   #nav.menu-open #menu-btn span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .section { padding: 5.5rem 6vw 2.5rem; }
-  .yt-card { padding: 1.8rem; }
+  #hero { padding: 0 6vw; }
+  footer { padding: 2.5rem 6vw; }
+  .stat { padding: 1.1rem 1rem; }
+  .yt-card { flex-direction: column; padding: 1.8rem; }
+  .yt-stats { grid-template-columns: 1fr; gap: 0.8rem; }
   #synclabel { display: none; }
 }
 
