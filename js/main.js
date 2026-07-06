@@ -273,7 +273,8 @@
   eagleBtn.addEventListener("click", toggleEagle);
 
   /* ── Keyboard secrets ──────────────────────────────────────── */
-  const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+  // e.code = physical key, so it works with Arabic layout and Caps Lock too
+  const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyB","KeyA"];
   let kIdx = 0;
   let ezioBuf = "";
 
@@ -298,7 +299,7 @@
     if (e.target instanceof Element && e.target.matches("input, textarea")) return;
 
     // Konami → Leap of Faith
-    kIdx = e.key === KONAMI[kIdx] ? kIdx + 1 : (e.key === KONAMI[0] ? 1 : 0);
+    kIdx = e.code === KONAMI[kIdx] ? kIdx + 1 : (e.code === KONAMI[0] ? 1 : 0);
     if (kIdx === KONAMI.length) { kIdx = 0; leapOfFaith(); }
 
     // type "ezio" → soundtrack
@@ -309,6 +310,15 @@
 
     // V → eagle vision
     if ((e.key === "v" || e.key === "V") && !e.metaKey && !e.ctrlKey && !e.altKey) toggleEagle();
+  });
+
+  /* ── Touch fallback: 5 quick taps on the emblem → Leap of Faith ── */
+  let brandTaps = 0, brandTimer;
+  $("#brand").addEventListener("click", () => {
+    brandTaps++;
+    clearTimeout(brandTimer);
+    brandTimer = setTimeout(() => (brandTaps = 0), 1600);
+    if (brandTaps >= 5) { brandTaps = 0; leapOfFaith(); }
   });
 
   /* ── Creed click: hidden blade flourish ────────────────────── */
@@ -326,7 +336,7 @@
     "color:#c8102e; font-weight:bold; font-size:14px;"
   );
   console.log(
-    "%cNothing is true, everything is permitted.\n%cSecrets of this page: [↑↑↓↓←→←→BA] · type \"ezio\" · press V · click the creed thrice.",
+    "%cNothing is true, everything is permitted.\n%cSecrets of this page: [↑↑↓↓←→←→BA] or tap the emblem 5× · type \"ezio\" · press V · click the creed thrice.",
     "color:#c9a227; font-size:13px; font-family:serif;",
     "color:#9a958a; font-size:11px;"
   );

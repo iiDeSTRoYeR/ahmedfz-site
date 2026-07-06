@@ -10,7 +10,7 @@ Fully bilingual: the ع / EN button in the nav switches between English (LTR, Ci
 
 | Secret | Trigger |
 |---|---|
-| Leap of Faith | Konami code: `↑ ↑ ↓ ↓ ← → ← → B A` |
+| Leap of Faith | Konami code: `↑ ↑ ↓ ↓ ← → ← → B A` (any keyboard layout), or tap the nav emblem 5× quickly |
 | Soundtrack (Ezio's Family) | Type `ezio` anywhere, or the equalizer button in the nav |
 | Eagle Vision | Press `V`, or the eye button in the nav |
 | The Creed | Click the footer quote three times; hover it for the Italian |
