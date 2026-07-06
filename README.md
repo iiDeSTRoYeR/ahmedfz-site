@@ -4,6 +4,8 @@ Personal portfolio of **Ahmed Fayez Ahmed Mohamed** — Engineering Team Lead & 
 
 A zero-build static site (plain HTML/CSS/JS) themed as a subtle homage to Assassin's Creed: Animus boot screen, memory-sequence timeline, skill synchronization bars, Eagle Vision mode, and a few Brotherhood secrets.
 
+Fully bilingual: the ع / EN button in the nav switches between English (LTR, Cinzel/Space Grotesk) and Arabic (RTL, Amiri/Tajawal). English strings live in `index.html`; Arabic strings live in `js/i18n.js` keyed by `data-i18n` attributes. The choice persists in `localStorage`.
+
 ## 🗡️ Easter eggs
 
 | Secret | Trigger |
@@ -14,11 +16,9 @@ A zero-build static site (plain HTML/CSS/JS) themed as a subtle homage to Assass
 | The Creed | Click the footer quote three times; hover it for the Italian |
 | Dev console | Open it. |
 
-## 🎵 Soundtrack setup
+## 🎵 Soundtrack
 
-The music player expects `assets/audio/ezios-family.mp3` (Ezio's Family — Assassin's Creed Rogue version). The track is copyrighted, so it is **not** included in this repo. Drop your own legally obtained copy at that path and the player works automatically; without it, the button shows a friendly hint instead.
-
-> If you deploy publicly, keep in mind that serving the track itself may not be covered by fair use.
+The music player plays `assets/audio/ezios-family.mp3` (Ezio's Family — Assassin's Creed Rogue version, owner-provided copy). The track is © Ubisoft/its composers; it is served here for personal-portfolio ambiance only. If the file is removed, the player degrades gracefully with a hint toast.
 
 ## 🚀 Deploy (GitHub Pages)
 

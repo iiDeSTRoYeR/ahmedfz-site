@@ -8,6 +8,51 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ── i18n ──────────────────────────────────────────────────── */
+  const EN_ROLES = [
+    "Engineering Team Lead",
+    "Senior Full-Stack Engineer",
+    "Cloud-Native Architect",
+    "Master Assassin of Legacy Code",
+    "Content Creator @ Arab Gaming Network"
+  ];
+  const EN_TITLE = document.title;
+  let lang = localStorage.getItem("lang") === "ar" ? "ar" : "en";
+  let roles = lang === "ar" ? window.AR_ROLES : EN_ROLES;
+  const t = key => (lang === "ar" ? window.AR_TOASTS : window.EN_TOASTS)[key];
+
+  const enCache = new Map();
+  $$("[data-i18n]").forEach(el => enCache.set(el, el.innerHTML));
+
+  const setYear = () => $$(".year").forEach(el => (el.textContent = new Date().getFullYear()));
+
+  let ri = 0, ci = 0, deleting = false; // typewriter state (reset on language switch)
+
+  const applyLang = next => {
+    lang = next;
+    localStorage.setItem("lang", lang);
+    const ar = lang === "ar";
+    document.documentElement.lang = ar ? "ar" : "en";
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.body.classList.toggle("ar", ar);
+    $$("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      el.innerHTML = ar && window.AR_I18N[key] !== undefined ? window.AR_I18N[key] : enCache.get(el);
+    });
+    document.title = ar ? window.AR_META.title : EN_TITLE;
+    setYear();
+    roles = ar ? window.AR_ROLES : EN_ROLES;
+    ri = 0; ci = 0; deleting = false;
+    const twEl = $("#typewriter");
+    if (reducedMotion && twEl) twEl.textContent = roles[0];
+    const langBtn = $("#lang-btn");
+    langBtn.textContent = ar ? "EN" : "ع";
+    langBtn.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
+  };
+
+  applyLang(lang);
+  $("#lang-btn").addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar"));
+
   /* ── Animus boot screen ────────────────────────────────────── */
   const animus = $("#animus");
   const bootSeen = sessionStorage.getItem("animus-booted");
@@ -48,17 +93,9 @@
   $$("#nav nav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("menu-open")));
 
   /* ── Typewriter ────────────────────────────────────────────── */
-  const roles = [
-    "Engineering Team Lead",
-    "Senior Full-Stack Engineer",
-    "Cloud-Native Architect",
-    "Master Assassin of Legacy Code",
-    "Content Creator @ Arab Gaming Network"
-  ];
   const tw = $("#typewriter");
-  let ri = 0, ci = 0, deleting = false;
   const type = () => {
-    const word = roles[ri];
+    const word = roles[ri % roles.length];
     tw.textContent = word.slice(0, ci);
     let delay = deleting ? 32 : 68;
     if (!deleting && ci === word.length) { delay = 2100; deleting = true; }
@@ -181,18 +218,18 @@
   /* ── Toast ─────────────────────────────────────────────────── */
   let toastTimer;
   const toast = msg => {
-    const t = $("#toast");
-    t.textContent = msg;
-    t.classList.add("show");
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
   };
 
   /* ── Soundtrack — Ezio's Family (AC Rogue) ─────────────────── */
   const ost = $("#ost");
   const musicBtn = $("#music-btn");
   ost.volume = 0.35;
-  let audioAvailable = null; // unknown until first try
+  let announced = false;
   const setMusicUI = playing => {
     musicBtn.classList.toggle("playing", playing);
     musicBtn.classList.toggle("active", playing);
@@ -203,13 +240,13 @@
     try {
       await ost.play();
       setMusicUI(true);
-      if (audioAvailable === null) toast("♪ Ezio's Family — Assassin's Creed Rogue");
-      audioAvailable = true;
+      if (!announced) { toast(t("music")); announced = true; }
     } catch {
-      audioAvailable = false;
-      toast("Soundtrack not found — add assets/audio/ezios-family.mp3 to enable it.");
+      toast(t("nomusic"));
     }
   };
+  ost.addEventListener("pause", () => setMusicUI(false));
+  ost.addEventListener("play", () => setMusicUI(true));
   ost.addEventListener("error", () => {
     if (musicBtn.classList.contains("playing")) setMusicUI(false);
   });
@@ -222,7 +259,7 @@
     goldMode = on;
     eagleBtn.classList.toggle("active", on);
     eagleBtn.setAttribute("aria-pressed", on);
-    toast(on ? "Eagle Vision engaged — the truth glows gold." : "Eagle Vision disengaged.");
+    toast(on ? t("eagleOn") : t("eagleOff"));
   };
   eagleBtn.addEventListener("click", toggleEagle);
 
@@ -270,12 +307,9 @@
   $("#creed").addEventListener("click", () => {
     if (++creedClicks === 3) {
       creedClicks = 0;
-      toast("We work in the dark to serve the light. We are Assassins.");
+      toast(t("creed"));
     }
   });
-
-  /* ── Footer year ───────────────────────────────────────────── */
-  $("#year").textContent = new Date().getFullYear();
 
   /* ── Console easter egg ────────────────────────────────────── */
   console.log(

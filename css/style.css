@@ -389,6 +389,12 @@ main { position: relative; z-index: 2; }
 }
 .certs li::before { content: "◆"; position: absolute; left: 0; top: 1px; color: var(--gold); font-size: 0.6rem; }
 
+/* full-width courses card */
+.edu-grid .courses { grid-column: 1 / -1; }
+.courses ul { columns: 2; column-gap: 2.5rem; }
+.courses li { break-inside: avoid; }
+@media (max-width: 700px) { .courses ul { columns: 1; } }
+
 /* ═══ YouTube ═══ */
 .yt-card {
   border: 1px solid var(--line); background: var(--card);
@@ -400,6 +406,8 @@ main { position: relative; z-index: 2; }
   font-size: 11rem; color: rgba(200, 16, 46, 0.06); line-height: 1;
 }
 .yt-text p { color: var(--ink-dim); max-width: 620px; margin-bottom: 1.6rem; }
+.yt-text p strong { color: var(--ink); font-weight: 500; }
+.yt-stats { grid-template-columns: repeat(3, 1fr); max-width: 620px; margin-bottom: 1.8rem; position: relative; z-index: 1; }
 
 /* ═══ Contact ═══ */
 #contact { text-align: center; padding-bottom: 6rem; }
@@ -528,6 +536,30 @@ body.eagle-vision::after {
   .yt-card { padding: 1.8rem; }
   #synclabel { display: none; }
 }
+
+/* ═══ Arabic (body.ar) & RTL ═══ */
+body.ar { font-family: "Tajawal", var(--font-body); }
+body.ar h1, body.ar h2, body.ar h3,
+body.ar .creed, body.ar .animus-text { font-family: "Amiri", var(--font-display); }
+body.ar #hero h1 { letter-spacing: 0; line-height: 1.25; font-size: clamp(3rem, 10vw, 7.5rem); }
+body.ar .kicker, body.ar .btn, body.ar #nav nav a, body.ar .memory-seq,
+body.ar .stat-label, body.ar .card-tag, body.ar .tags span, body.ar .skill-group h3,
+body.ar .edu-org, body.ar .memory-org, body.ar .creed, body.ar .foot-note,
+body.ar .animus-text, body.ar .animus-sub, body.ar #toast, body.ar h2, body.ar h3 { letter-spacing: 0; text-indent: 0; }
+body.ar #hero h1 .accent { -webkit-text-stroke: 0; color: var(--crimson); }
+body.ar .hero-role { font-weight: 500; }
+
+[dir="rtl"] .timeline { padding-left: 0; padding-right: 2.2rem; }
+[dir="rtl"] .timeline::before { left: auto; right: 7px; }
+[dir="rtl"] .memory-dot { left: auto; right: -2.2rem; }
+[dir="rtl"] .memory-card:hover { transform: translateX(-6px); box-shadow: 6px 0 24px rgba(200, 16, 46, 0.08); }
+[dir="rtl"] .memory-card li { padding-left: 0; padding-right: 1.3rem; }
+[dir="rtl"] .memory-card li::before { left: auto; right: 0; content: "◂"; }
+[dir="rtl"] .certs li { padding-left: 0; padding-right: 1.2rem; }
+[dir="rtl"] .certs li::before { left: auto; right: 0; }
+[dir="rtl"] .section h2::after { left: auto; right: 0; }
+[dir="rtl"] #contact h2::after { right: 50%; transform: translateX(50%); }
+[dir="rtl"] #synclabel { right: auto; left: 14px; }
 
 /* ═══ Reduced motion ═══ */
 @media (prefers-reduced-motion: reduce) {
