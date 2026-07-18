@@ -117,7 +117,7 @@ main { position: relative; }
 .sequence { display: flex; align-items: center; gap: 0.65rem; color: var(--teal); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
 .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 16px var(--teal); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.35; box-shadow: 0 0 5px var(--teal); } }
-.wordmark { margin: 1.5rem 0 1rem; display: flex; align-items: baseline; gap: 1.1rem; }
+.wordmark { margin: clamp(3.5rem, 5vw, 4.5rem) 0 1rem; display: flex; align-items: baseline; gap: 1.1rem; }
 .wordmark-ar { font: 700 clamp(4.8rem, 8.2vw, 8rem)/0.9 "Amiri", serif; color: var(--ink); text-shadow: 0 0 50px rgba(240,236,226,0.08); }
 .wordmark-en { color: var(--gold); font: 700 0.65rem/1 var(--font-display); letter-spacing: 0.44em; writing-mode: vertical-rl; transform: rotate(180deg); }
 .hero h1 { max-width: 650px; font: 500 clamp(1.55rem, 2.25vw, 2.35rem)/1.28 var(--font-display); letter-spacing: -0.015em; }
