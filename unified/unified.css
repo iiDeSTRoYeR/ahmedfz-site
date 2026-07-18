@@ -318,24 +318,33 @@ main { position: relative; }
 .approval-panel b { font-size: 0.58rem; }
 .approval-panel button { margin-top: auto; }
 
-.architecture { margin-top: 4rem; padding: 2rem; display: grid; grid-template-columns: 90px 1fr; gap: 1.3rem; border: 1px solid var(--line-strong); background: rgba(255,255,255,0.018); }
-.arch-rail { display: grid; grid-template-rows: 1fr 42px 1fr 42px 1fr; align-items: center; justify-items: center; border-right: 1px solid var(--line); color: #69747c; font-size: 0.43rem; letter-spacing: 0.16em; writing-mode: vertical-rl; transform: rotate(180deg); }
-.arch-rail i { width: 1px; height: 28px; background: var(--line-strong); }
-.arch-layers { display: grid; gap: 0.7rem; }
-.arch-layer { display: grid; gap: 0.7rem; }
-.interface-layer { grid-template-columns: repeat(3, 1fr); }
-.arch-layer > div { min-height: 92px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
-.arch-layer small { color: var(--teal); font-size: 0.48rem; }
-.arch-layer b { font-size: 0.72rem; letter-spacing: 0.04em; }
-.arch-layer span { margin-top: 0.3rem; color: #6f7980; font-size: 0.53rem; }
-.layer-connector { height: 24px; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
-.layer-connector span { width: 1px; height: 24px; background: linear-gradient(var(--teal), rgba(107,212,207,0.1)); }
-.domain-layer { grid-template-columns: repeat(5, 1fr); }
-.domain-layer > div { min-height: 105px; border-color: rgba(107,212,207,0.23); background: rgba(107,212,207,0.045); }
-.domain-layer b { color: var(--teal); font: 600 0.65rem var(--font-body); letter-spacing: 0.12em; }
-.platform-layer { grid-template-columns: repeat(4, 1fr); }
-.platform-layer > div { min-height: 82px; border-color: rgba(208,169,60,0.22); }
-.platform-layer b { color: var(--gold-bright); }
+.architecture { margin-top: 4rem; padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--line-strong); background: linear-gradient(135deg, rgba(255,255,255,0.025), rgba(255,255,255,0.008)); }
+.arch-stage { display: grid; grid-template-columns: minmax(150px, 0.22fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2.4rem); align-items: stretch; }
+.arch-stage-head { min-width: 0; padding: 0.35rem 0 0.35rem 1rem; display: flex; flex-direction: column; justify-content: center; border-left: 2px solid var(--teal); }
+.arch-stage-head small { color: var(--teal); font-size: 0.54rem; letter-spacing: 0.16em; }
+.arch-stage-head b { margin-top: 0.35rem; color: var(--ink); font: 500 0.74rem/1.35 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.arch-stage-head > span { margin-top: 0.35rem; color: var(--ink-dim); font-size: 0.62rem; line-height: 1.45; }
+.arch-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.arch-nodes article { min-height: 92px; padding: 1.05rem 1.15rem; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--line); background: rgba(255,255,255,0.022); }
+.arch-nodes article b { color: var(--ink); font: 500 0.7rem/1.35 var(--font-body); letter-spacing: 0.035em; }
+.arch-nodes article > span { margin-top: 0.38rem; color: var(--ink-dim); font-size: 0.61rem; line-height: 1.45; }
+.arch-flow { height: 52px; display: grid; place-items: center; }
+.arch-flow span { width: 1px; height: 34px; position: relative; display: block; background: linear-gradient(var(--teal), rgba(107,212,207,0.28)); }
+.arch-flow span::after { content: ""; width: 7px; height: 7px; position: absolute; left: 50%; bottom: -1px; border-right: 1px solid var(--teal); border-bottom: 1px solid var(--teal); transform: translateX(-50%) rotate(45deg); }
+.arch-application { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid rgba(107,212,207,0.35); background: linear-gradient(120deg, rgba(107,212,207,0.075), rgba(107,212,207,0.018)); box-shadow: inset 0 0 0 1px rgba(107,212,207,0.025); }
+.arch-application .arch-stage-head { border-left-color: var(--gold); }
+.arch-application .arch-stage-head small { color: var(--gold-bright); }
+.arch-app-body { min-width: 0; display: grid; gap: 0.8rem; }
+.arch-domain-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.65rem; }
+.arch-domain-grid article { min-height: 104px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(107,212,207,0.24); background: rgba(5,10,14,0.36); }
+.arch-domain-grid b { color: var(--teal); font: 600 0.65rem/1.35 var(--font-body); letter-spacing: 0.1em; }
+.arch-domain-grid article > span { margin-top: 0.42rem; color: var(--ink-dim); font-size: 0.57rem; line-height: 1.45; }
+.arch-services { min-height: 36px; padding: 0.45rem 0.7rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 0.5rem; border: 1px solid rgba(208,169,60,0.2); background: rgba(208,169,60,0.035); }
+.arch-services > span { color: #b8b2a5; font-size: 0.52rem; letter-spacing: 0.025em; text-align: center; }
+.arch-infrastructure .arch-stage-head { border-left-color: var(--gold); }
+.arch-infrastructure .arch-stage-head small { color: var(--gold-bright); }
+.arch-infrastructure .arch-nodes article { border-color: rgba(208,169,60,0.24); }
+.arch-infrastructure .arch-nodes article b { color: var(--gold-bright); }
 .engineering-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
 .engineering-notes article { padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .engineering-notes article > b { color: var(--teal); font-size: 0.5rem; letter-spacing: 0.15em; }
@@ -385,7 +394,9 @@ html[dir="rtl"] .workflow-track li:last-child { border-left: 0; }
 html[dir="rtl"] .workflow-track li::before { left: auto; right: 1.1rem; }
 html[dir="rtl"] .tour-tab { text-align: right; border-right: 0; border-left: 1px solid var(--line); }
 html[dir="rtl"] .tour-tab:last-child { border-left: 0; }
-html[dir="rtl"] .arch-rail { border-right: 0; border-left: 1px solid var(--line); }
+html[dir="rtl"] .arch-stage-head { padding-right: 1rem; padding-left: 0; border-right: 2px solid var(--teal); border-left: 0; }
+html[dir="rtl"] .arch-application .arch-stage-head,
+html[dir="rtl"] .arch-infrastructure .arch-stage-head { border-right-color: var(--gold); }
 html[dir="rtl"] .implementation-seal { right: auto; left: 2rem; }
 
 @media (max-width: 1120px) {
@@ -396,7 +407,7 @@ html[dir="rtl"] .implementation-seal { right: auto; left: 2rem; }
   .capability-grid { grid-template-columns: repeat(2, 1fr); }
   .workflow-track { grid-template-columns: repeat(3, 1fr); }
   .workflow-track li { border-bottom: 1px solid var(--line); }
-  .domain-layer { grid-template-columns: repeat(3, 1fr); }
+  .arch-domain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .implementation-card { grid-template-columns: 1fr; gap: 2rem; }
 }
 
@@ -444,13 +455,12 @@ html[dir="rtl"] .implementation-seal { right: auto; left: 2rem; }
   .document-layout { grid-template-columns: 1fr; }
   .approval-panel { min-height: 220px; }
   .document-flow { overflow-x: auto; justify-content: flex-start; }
-  .architecture { grid-template-columns: 1fr; padding: 1rem; }
-  .arch-rail { display: none; }
-  .interface-layer,
-  .domain-layer,
-  .platform-layer { grid-template-columns: 1fr; }
-  .layer-connector { grid-template-columns: 1fr; }
-  .layer-connector span:not(:first-child) { display: none; }
+  .architecture { padding: 1rem; }
+  .arch-stage { grid-template-columns: 1fr; }
+  .arch-stage-head { min-height: 74px; }
+  .arch-nodes { grid-template-columns: 1fr; }
+  .arch-domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .engineering-notes { grid-template-columns: 1fr; }
   footer { padding: 1.5rem 1.25rem; grid-template-columns: 1fr; text-align: center; }
   footer > span { justify-self: center; }
@@ -463,6 +473,8 @@ html[dir="rtl"] .implementation-seal { right: auto; left: 2rem; }
   .hero-actions { flex-direction: column; }
   .button { width: 100%; }
   .proof-pills { display: grid; }
+  .arch-domain-grid,
+  .arch-services { grid-template-columns: 1fr; }
   .window-bar { height: 56px; }
   .window-shell { min-height: 365px; grid-template-columns: 60px 1fr; }
   .mock-sidebar em { display: none; }

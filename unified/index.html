@@ -370,29 +370,58 @@
       </div>
 
       <div class="architecture reveal" aria-label="موحّد system architecture">
-        <div class="arch-rail"><span>INTERFACE</span><i></i><span>DOMAIN</span><i></i><span>PLATFORM</span></div>
-        <div class="arch-layers">
-          <div class="arch-layer interface-layer">
-            <div><small>01</small><b><span class="copy-en">Arabic / English UI</span><span class="copy-ar">واجهة عربية / إنجليزية</span></b><span>Django Templates · JavaScript</span></div>
-            <div><small>02</small><b><span class="copy-en">Responsive operations</span><span class="copy-ar">عمليات متجاوبة</span></b><span>Tables · Forms · Calendars</span></div>
-            <div><small>03</small><b><span class="copy-en">Document output</span><span class="copy-ar">إخراج المستندات</span></b><span>PDF · QR · Signatures</span></div>
+        <section class="arch-stage arch-experience">
+          <header class="arch-stage-head">
+            <small>01</small>
+            <b><span class="copy-en">Experience layer</span><span class="copy-ar">طبقة التجربة</span></b>
+            <span><span class="copy-en">What teams see and use</span><span class="copy-ar">ما تراه الفرق وتستخدمه</span></span>
+          </header>
+          <div class="arch-nodes">
+            <article><b><span class="copy-en">Bilingual workspace</span><span class="copy-ar">مساحة عمل ثنائية اللغة</span></b><span><span class="copy-en">Arabic · English · RTL</span><span class="copy-ar">العربية · الإنجليزية · اتجاه RTL</span></span></article>
+            <article><b><span class="copy-en">Operational views</span><span class="copy-ar">واجهات تشغيلية</span></b><span><span class="copy-en">Tables · Forms · Calendars</span><span class="copy-ar">جداول · نماذج · تقاويم</span></span></article>
+            <article><b><span class="copy-en">Document output</span><span class="copy-ar">إخراج المستندات</span></b><span><span class="copy-en">PDF · QR · Signatures</span><span class="copy-ar">PDF · رموز QR · توقيعات</span></span></article>
           </div>
-          <div class="layer-connector"><span></span><span></span><span></span></div>
-          <div class="arch-layer domain-layer">
-            <div><b>CASE</b><span>Matters · Sessions · Actions</span></div>
-            <div><b>CLIENTS</b><span>Intake · Visits · Billing</span></div>
-            <div><b>TASK</b><span>Work · Statements · Reviews</span></div>
-            <div><b>EMPLOYEES</b><span>HR · Contracts · Letters</span></div>
-            <div><b>HOME</b><span>Identity · Alerts · Settings</span></div>
+        </section>
+
+        <div class="arch-flow" aria-hidden="true"><span></span></div>
+
+        <section class="arch-stage arch-application">
+          <header class="arch-stage-head">
+            <small>02</small>
+            <b><span class="copy-en">Application core</span><span class="copy-ar">نواة التطبيق</span></b>
+            <span>DJANGO 4.1 · <span class="copy-en">ONE SHARED SYSTEM</span><span class="copy-ar">نظام موحّد واحد</span></span>
+          </header>
+          <div class="arch-app-body">
+            <div class="arch-domain-grid">
+              <article><b><span class="copy-en">CASE</span><span class="copy-ar">القضايا</span></b><span><span class="copy-en">Matters · Sessions · Actions</span><span class="copy-ar">ملفات · جلسات · إجراءات</span></span></article>
+              <article><b><span class="copy-en">CLIENTS</span><span class="copy-ar">العملاء</span></b><span><span class="copy-en">Intake · Visits · Billing</span><span class="copy-ar">طلبات · زيارات · فوترة</span></span></article>
+              <article><b><span class="copy-en">TASKS</span><span class="copy-ar">المهام</span></b><span><span class="copy-en">Work · Statements · Reviews</span><span class="copy-ar">أعمال · إفادات · مراجعات</span></span></article>
+              <article><b><span class="copy-en">EMPLOYEES</span><span class="copy-ar">الموظفون</span></b><span><span class="copy-en">HR · Contracts · Letters</span><span class="copy-ar">موارد بشرية · عقود · خطابات</span></span></article>
+              <article><b><span class="copy-en">HOME</span><span class="copy-ar">المنصة</span></b><span><span class="copy-en">Identity · Alerts · Settings</span><span class="copy-ar">هوية · تنبيهات · إعدادات</span></span></article>
+            </div>
+            <div class="arch-services" aria-label="Shared services">
+              <span><span class="copy-en">Role permissions</span><span class="copy-ar">صلاحيات الأدوار</span></span>
+              <span><span class="copy-en">Audit history</span><span class="copy-ar">سجل التغييرات</span></span>
+              <span><span class="copy-en">Notifications</span><span class="copy-ar">التنبيهات</span></span>
+              <span><span class="copy-en">AR / EN + Hijri</span><span class="copy-ar">عربي / إنجليزي + هجري</span></span>
+            </div>
           </div>
-          <div class="layer-connector"><span></span><span></span><span></span></div>
-          <div class="arch-layer platform-layer">
-            <div><b>DJANGO 4.1</b><span>Application core</span></div>
-            <div><b>POSTGRESQL</b><span>Relational records</span></div>
-            <div><b>GCS</b><span>Managed file storage</span></div>
-            <div><b>GUNICORN</b><span>Linux web runtime</span></div>
+        </section>
+
+        <div class="arch-flow" aria-hidden="true"><span></span></div>
+
+        <section class="arch-stage arch-infrastructure">
+          <header class="arch-stage-head">
+            <small>03</small>
+            <b><span class="copy-en">Infrastructure</span><span class="copy-ar">البنية التحتية</span></b>
+            <span><span class="copy-en">Data, files, and runtime</span><span class="copy-ar">البيانات والملفات والتشغيل</span></span>
+          </header>
+          <div class="arch-nodes">
+            <article><b>POSTGRESQL</b><span><span class="copy-en">Relational records</span><span class="copy-ar">السجلات المترابطة</span></span></article>
+            <article><b>GOOGLE CLOUD STORAGE</b><span><span class="copy-en">Managed file storage</span><span class="copy-ar">تخزين الملفات المُدار</span></span></article>
+            <article><b>GUNICORN / LINUX</b><span><span class="copy-en">Production web runtime</span><span class="copy-ar">بيئة تشغيل الويب</span></span></article>
           </div>
-        </div>
+        </section>
       </div>
 
       <div class="engineering-notes">
