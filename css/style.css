@@ -374,6 +374,17 @@ main { position: relative; z-index: 2; }
 }
 .card h3 { font-size: 1.15rem; margin: 0.6rem 0 0.7rem; }
 .card p { color: var(--ink-dim); font-size: 0.9rem; }
+.featured-card { border-color: rgba(201, 162, 39, 0.28); }
+.card-link {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  margin-top: 1.35rem; color: var(--gold);
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.card-link span { transition: transform 0.25s var(--ease); }
+.card-link:hover span { transform: translate(3px, -3px); }
+body.ar .card-link { letter-spacing: 0; }
+[dir="rtl"] .card-link:hover span { transform: translate(-3px, -3px); }
 
 /* ═══ Education ═══ */
 .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
